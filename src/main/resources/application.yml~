@@ -1,0 +1,26 @@
+server:
+    port: 9094
+
+spring:
+  application:
+    name: order-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/orderdb
+      host: localhost
+      port: 27017
+      database: orderdb
+      repositories:
+        enabled: true
+
+
+
+
+microservices:
+    restaurant-service:
+      url: http://RESTAURANT-SERVICE
+    user-service:
+      url: http://USER-SERVICE
+    food-catalogue-service:
+      url: http://FOOD-CATALOGUE-SERVICE

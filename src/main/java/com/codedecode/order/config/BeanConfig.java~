@@ -1,0 +1,45 @@
+package com.codedecode.order.config;
+
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.reactive.function.client.WebClient;
+
+@Configuration
+public class BeanConfig {
+
+
+    @Bean("restaurantWebClient")
+    @LoadBalanced
+    public WebClient restaurantWebClient(WebClient.Builder builder, @Value("${microservices.restaurant-service.url}") String restaunrantbaseUrl) {
+
+        return builder
+                .baseUrl(restaunrantbaseUrl)
+                .build();
+    }
+
+
+    @Bean("foodItemWebClient")
+    @LoadBalanced
+    public WebClient foodItemWebClient(WebClient.Builder builder, @Value("${microservices.food-catalogue-service.url}") String foodCataloguebaseUrl) {
+
+        return builder
+                .baseUrl(foodCataloguebaseUrl)
+                .build();
+    }
+
+    @Bean("userWebClient")
+    @LoadBalanced
+    public WebClient userWebClient(WebClient.Builder builder, @Value("${microservices.user-service.url}") String userbaseUrl) {
+
+        return builder
+                .baseUrl(userbaseUrl)
+                .build();
+    }
+
+
+
+
+}

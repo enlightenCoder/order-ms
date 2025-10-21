@@ -1,0 +1,21 @@
+package com.codedecode.order.dto;
+
+
+import lombok.*;
+
+import java.util.List;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class OrderDTO {
+
+    private int orderId;
+
+    private RestaurantDTO restaurant;
+
+    private List<FoodItemDTO> foodItem;
+
+}

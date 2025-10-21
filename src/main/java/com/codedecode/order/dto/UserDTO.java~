@@ -1,0 +1,4 @@
+package com.codedecode.order.dto;
+
+public class UserDTO {
+}
